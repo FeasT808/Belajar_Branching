@@ -131,8 +131,20 @@ function clearCalculator() {
 }
 
 function deleteDigit() {
-  if (hasError || shouldStartNewInput) {
+  if (hasError) {
     clearCalculator();
+    return;
+  }
+
+  if (shouldStartNewInput) {
+    if (pendingOperator === null) {
+      clearCalculator();
+      return;
+    }
+
+    currentInput = "0";
+    shouldStartNewInput = false;
+    render();
     return;
   }
 
